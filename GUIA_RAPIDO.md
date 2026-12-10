@@ -52,6 +52,24 @@ Quando algo já funciona e você quer mudar um detalhe, use este molde simples:
 
 ---
 
-## 4. Dicionário de Bolso (Jargões Traduzidos)
+## 4. Configuração Recomendada do Antigravity (Checklist de 2 Minutos)
+
+Ajustes simples nas configurações do próprio Antigravity para gastar menos cota e trabalhar com segurança:
+
+1. **Orchestrator & Modelo:**
+   - Mantenha o modo **Orchestrator** (planeja no modelo mais forte e executa no mais rápido) — economiza cota e evita trocar de modelo manualmente no meio do chat.
+   - Use **Medium** como padrão (`agy --effort medium` ou `/effort medium`), **Low** para ajustes simples e **High** só para bugs difíceis.
+2. **MCPs e Plugins:**
+   - Em **Customizations -> Installed** (ou `agy mcp disable`), desligue conectores que não está usando no momento — sempre **entre chats**, nunca no meio de uma conversa.
+3. **Permissões (Segurança para Iniciantes):**
+   - Deixe execução de comandos no terminal e acesso fora da pasta do projeto em **Pedir confirmação (Ask)** — assim você sempre vê antes de a IA rodar algo importante.
+4. **Monitoramento:**
+   - Acompanhe sua cota em **Settings** (App) ou use `/usage`, `/context` e `/compact <foco>` no CLI `agy`.
+5. **Evoluir seu perfil quando quiser:**
+   - Já pegou o jeito e quer mudar do *Modo Tutor* para *Piloto Automático*? Basta dizer **`"Quero mudar meu estilo"`** no chat (de preferência antes de iniciar uma tarefa nova).
+
+---
+
+## 5. Dicionário de Bolso (Jargões Traduzidos)
 
 Não se assuste quando a IA falar em *Sidebar*, *Modal*, *CRUD*, *Soft Delete*, *RBAC*, *API*, *Build* ou *Deploy*. Reunimos todos os termos mais comuns em português claro no arquivo [`docs/GLOSSARIO.md`](docs/GLOSSARIO.md) — e você sempre pode perguntar `/btw o que significa <termo>?` no chat.

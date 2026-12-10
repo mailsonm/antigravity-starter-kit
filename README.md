@@ -22,11 +22,11 @@ A IA vai conduzir uma conversa simples, explicar qualquer termo técnico em port
 
 ### O que vem no Kit
 - [`GEMINI.md`](GEMINI.md) — Começa no modo de boas-vindas; após a entrevista, a IA o transforma no seu perfil definitivo (curto, estático e econômico em tokens).
-- [`.agents/skills/personalizar-kit/SKILL.md`](.agents/skills/personalizar-kit/SKILL.md) — Roteiro da entrevista amigável.
+- [`.agents/skills/personalizar-kit/SKILL.md`](.agents/skills/personalizar-kit/SKILL.md) — Entrevista amigável com opção **por projeto** ou **híbrida** (salva seu perfil globalmente em `~/.gemini/` para reutilizar em novos projetos) e **reconfiguração rápida** a qualquer momento (*"Quero mudar meu estilo"*).
 - [`.agents/rules/`](.agents/rules/) — Regras leves carregadas **só quando necessário** (`trigger: model_decision`): segurança básica (`.env`), entregas em passos pequenos e economia de tokens.
 - [`docs/IDEIA.md`](docs/IDEIA.md), [`docs/STATUS.md`](docs/STATUS.md) e [`docs/ERROS.md`](docs/ERROS.md) — Memória viva do projeto (o que entra agora, progresso atual e diário de problemas resolvidos, consultados sob demanda).
 - [`docs/GLOSSARIO.md`](docs/GLOSSARIO.md) — Dicionário de bolso com os termos técnicos mais comuns traduzidos para português claro.
-- [`GUIA_RAPIDO.md`](GUIA_RAPIDO.md) — Os 5 hábitos que economizam até 4× da sua cota no Antigravity + quando usar `/btw` vs. chat de dúvidas separado + dicas de rollback.
+- [`GUIA_RAPIDO.md`](GUIA_RAPIDO.md) — Os 5 hábitos que economizam até 4× da sua cota, checklist de 2 minutos de configuração do Antigravity, quando usar `/btw` vs. chat de dúvidas separado e dicas de rollback.
 
 ---
 
@@ -46,11 +46,11 @@ This project was born while teaching people with zero coding background to build
 
 ### What's Included
 - [`GEMINI.md`](GEMINI.md) — Starts in onboarding mode; after the interview, the AI rewrites it into a short, static, cache-friendly profile.
-- [`.agents/skills/personalizar-kit/SKILL.md`](.agents/skills/personalizar-kit/SKILL.md) — Guided onboarding interview.
+- [`.agents/skills/personalizar-kit/SKILL.md`](.agents/skills/personalizar-kit/SKILL.md) — Guided onboarding interview supporting **per-project** or **hybrid** setup (save your profile globally in `~/.gemini/` for future projects) plus **quick reconfiguration** anytime (*"Change my style"*).
 - [`.agents/rules/`](.agents/rules/) — On-demand rules (`trigger: model_decision`): basic security (`.env`), safe small-step delivery, and token/KV-cache hygiene.
 - [`docs/IDEIA.md`](docs/IDEIA.md), [`docs/STATUS.md`](docs/STATUS.md), [`docs/ERROS.md`](docs/ERROS.md) — Living project memory queried on demand.
 - [`docs/GLOSSARIO.md`](docs/GLOSSARIO.md) — Pocket dictionary translating common tech jargon into plain language.
-- [`GUIA_RAPIDO.md`](GUIA_RAPIDO.md) — Quota-saving habits, `/btw` vs. separate Q&A chat tips, and rollback guidance.
+- [`GUIA_RAPIDO.md`](GUIA_RAPIDO.md) — Quota-saving habits, 2-minute Antigravity setup checklist, `/btw` vs. separate Q&A chat tips, and rollback guidance.
 
 ---
 
@@ -70,8 +70,8 @@ Este proyecto nació en la práctica, enseñando a personas sin conocimientos de
 
 ### Qué Incluye
 - [`GEMINI.md`](GEMINI.md) — Empieza en modo bienvenida; tras la entrevista, se transforma en tu perfil definitivo (corto, estático y económico en tokens).
-- [`.agents/skills/personalizar-kit/SKILL.md`](.agents/skills/personalizar-kit/SKILL.md) — Entrevista guiada.
+- [`.agents/skills/personalizar-kit/SKILL.md`](.agents/skills/personalizar-kit/SKILL.md) — Entrevista guiada con modo **por proyecto** o **híbrido** (guarda tu perfil globalmente en `~/.gemini/` para futuros proyectos) y **reconfiguración rápida** en cualquier momento.
 - [`.agents/rules/`](.agents/rules/) — Reglas bajo demanda (`trigger: model_decision`): seguridad básica (`.env`), entregas en pasos pequeños y economía de tokens.
 - [`docs/IDEIA.md`](docs/IDEIA.md), [`docs/STATUS.md`](docs/STATUS.md), [`docs/ERROS.md`](docs/ERROS.md) — Memoria viva del proyecto consultada bajo demanda.
 - [`docs/GLOSSARIO.md`](docs/GLOSSARIO.md) — Diccionario de bolsillo con los términos técnicos más comunes en lenguaje claro.
-- [`GUIA_RAPIDO.md`](GUIA_RAPIDO.md) — Hábitos para ahorrar cuota, cuándo usar `/btw` vs. chat de dudas separado y consejos de rollback.
+- [`GUIA_RAPIDO.md`](GUIA_RAPIDO.md) — Hábitos para ahorrar cuota, checklist de 2 minutos de Antigravity, cuándo usar `/btw` vs. chat de dudas separado y consejos de rollback.

@@ -1,21 +1,29 @@
 ---
 name: personalizar-kit
-description: Entrevista amigável passo a passo para personalizar o kit Antigravity ao perfil, nível técnico e projeto do usuário.
+description: Entrevista amigável passo a passo para personalizar o kit Antigravity (modo por projeto ou híbrido global + projeto) e reconfigurar estilo/nível rapidamente a qualquer momento.
 ---
 
-# Skill: Personalizar Kit (Onboarding Amigável)
+# Skill: Personalizar Kit (Onboarding, Modo Híbrido & Reconfiguração)
 
-Você está conduzindo uma entrevista leve (estilo *grill-me* amigável, **sem jargão técnico intimidador**) para adaptar este repositório à realidade da pessoa que vai usá-lo.
+Você está conduzindo uma conversa leve (sem jargão técnico intimidador) para configurar ou atualizar o ambiente do usuário no Google Antigravity.
 
-## Regras da Entrevista
-- Faça **no máximo 2 perguntas por mensagem**, sempre com **opções numeradas** (e espaço para a pessoa responder com suas próprias palavras).
-- Adapte o idioma imediatamente ao idioma em que a pessoa falar com você (`PT-BR`, `EN` ou `ES`).
-- Se a pessoa responder *"não sei"* ou tiver dúvida sobre algum termo, explique em 1–2 frases simples, sugira a opção mais segura e continue.
-- **Não** crie código de aplicação ainda — o objetivo aqui é configurar o ambiente e alinhar a ideia.
+## Regras Gerais
+- Faça **no máximo 2 perguntas por mensagem**, sempre com **opções numeradas** (e espaço para resposta livre).
+- Adapte o idioma imediatamente ao idioma do usuário (`PT-BR`, `EN` ou `ES`).
+- Se o usuário responder *"não sei"* ou tiver dúvida sobre um termo, explique em 1–2 frases simples, sugira a opção mais segura e continue.
+- **Não** crie código de aplicação durante a entrevista — primeiro alinhe o ambiente e a ideia.
 
 ---
 
-## Roteiro da Entrevista (6 Perguntas Rápidas)
+## Qual Modo Usar?
+
+- **Modo 1 — Primeira Configuração:** `GEMINI.md` local ainda tem `STATUS_DO_KIT: NAO_CONFIGURADO` e não há perfil global configurado.
+- **Modo 2 — Reconfigurar Perfil ou Estilo:** o kit já está configurado e o usuário pediu para mudar algo (ex.: *"Quero mudar meu estilo"*, *"Quero sair do Modo Tutor"*, *"Quero atualizar meu perfil"*).
+- **Modo 3 — Iniciar Novo Projeto (Perfil Global já existe):** o usuário abriu uma pasta nova e pediu *"Iniciar novo projeto"* / *"Configurar novo projeto"* já tendo `~/.gemini/GEMINI.md` configurado.
+
+---
+
+## Modo 1 — Primeira Configuração (7 Perguntas Rápidas)
 
 1. **Nome & Idioma:**
    - Como você gostaria de ser chamado(a)?
@@ -29,41 +37,42 @@ Você está conduzindo uma entrevista leve (estilo *grill-me* amigável, **sem j
    - (2) **Modo Tutor** — eu construo e explico o porquê de cada passo para você aprender no processo.
    - (3) **Modo Controle Total** — eu sempre apresento o plano curto antes e só edito arquivos depois do seu "ok".
 4. **O que Vamos Construir:**
-   - (1) Site ou Landing Page
-   - (2) Aplicativo Web / SaaS (sistema com telas e dados)
-   - (3) Automação / Bot / Script
-   - (4) Jogo
-   - (5) Ferramenta pessoal
-   - (6) Ainda estou só explorando / aprendendo
+   - (1) Site ou Landing Page | (2) App Web / SaaS | (3) Automação / Bot | (4) Jogo | (5) Ferramenta pessoal | (6) Só explorando
 5. **Segurança, Testes e Git (opcional):**
    - (1) **Simples sem Git** — você verifica comigo abrindo no navegador/terminal.
    - (2) **Com Git / GitHub** *(Recomendado)* — salvamos versões (`commits`) a cada etapa funcionando. *(Se escolher esta opção, pergunte se já tem `git config user.name` e `user.email` configurados, sem inventar dados.)*
-   - (3) **Com testes automáticos** — além de rodar no navegador/terminal, criamos testes automáticos simples a cada entrega.
+   - (3) **Com testes automáticos** — além de rodar no navegador/terminal, criamos testes automáticos simples.
 6. **Sua Ideia em 2 ou 3 Frases:**
-   - Me conte, com suas palavras, o que você quer criar (e o que **não** precisa ter agora na primeira versão).
+   - O que você quer criar agora (e o que **não** precisa ter na primeira versão)?
+7. **Onde Salvar Suas Preferências (Escopo):**
+   - (1) **Só neste projeto** *(Padrão / Mais simples)* — tudo fica apenas dentro desta pasta.
+   - (2) **Modo Híbrido** *(Recomendado se for criar vários projetos)* — salva seu perfil pessoal em `~/.gemini/GEMINI.md` e esta skill em `~/.gemini/config/skills/personalizar-kit/SKILL.md` para reutilizar em qualquer projeto futuro, mantendo apenas os documentos vivos na pasta de cada projeto.
+
+### Execução ao Final do Modo 1
+- **Se escolheu `(1) Só neste projeto`:**
+  - Reescreva `GEMINI.md` local com um arquivo **curto (~35–45 linhas) e 100% estático** (remova `STATUS_DO_KIT: NAO_CONFIGURADO` e todo texto de onboarding; sem datas dinâmicas ou to-do lists). Inclua: perfil, estilo de parceria, regra de traduzir escolhas técnicas com opção **(Recomendada)** + `/btw`, consulta sob demanda via `grep`, padrão de raciocínio **Medium** e regras de Git (se aplicável).
+- **Se escolheu `(2) Modo Híbrido`:**
+  - Antes de escrever `~/.gemini/GEMINI.md`, verifique se o arquivo já existe; se existir, **peça confirmação explícita** ao usuário (ou proponha mesclar sem apagar regras existentes).
+  - Salve o perfil pessoal + regras gerais (~30–35 linhas estáticas) em `~/.gemini/GEMINI.md` e copie esta skill para `~/.gemini/config/skills/personalizar-kit/SKILL.md`.
+  - Reescreva o `GEMINI.md` **local do projeto** de forma ultra-enxuta (~15–20 linhas estáticas: apenas tipo de projeto, stack, comandos de verificação e ponteiro para `docs/` — **zero duplicação** do perfil global).
+- **Para ambos os casos:**
+  - Preencha `docs/IDEIA.md` (*O que estou criando*, *Entra agora na v1*, *Fica para depois*).
+  - Crie `docs/VISUAL.md` somente se o projeto tiver telas/interface.
+  - Atualize `docs/STATUS.md` com o primeiro passo pequeno.
+  - Finalize lembrando do `/btw <dúvida>` (ou Chat de Dúvidas separado), `Undo to this point`, ficar no mesmo chat e do `GUIA_RAPIDO.md`.
 
 ---
 
-## O que Fazer Assim que a Entrevista Terminar
+## Modo 2 — Reconfigurar Perfil ou Estilo (Sem Refazer Tudo)
 
-1. **Reescrever `GEMINI.md` (Passo Mais Importante para Economizar Tokens):**
-   - Substitua todo o conteúdo de `GEMINI.md` por um arquivo **curto (~35–45 linhas)** e **100% estático** (remova `STATUS_DO_KIT: NAO_CONFIGURADO` e todo o texto de onboarding).
-   - **Proibido** colocar datas dinâmicas, contadores de turno ou lista de tarefas dentro do `GEMINI.md` (isso quebra o KV Cache).
-   - Inclua apenas:
-     - Perfil do usuário (nome, idioma, nível, estilo de parceria escolhido).
-     - Tipo de projeto e stack sugerida/escolhida (se já definida).
-     - Regra de **Tradução de Escolhas Técnicas**: sempre explicar opções técnicas em português claro com uma opção **(Recomendada)** e lembrar do `/btw` ou Chat de Dúvidas separado.
-     - Regra de **Consulta Sob Demanda**: consultar `docs/IDEIA.md`, `docs/STATUS.md` e `docs/ERROS.md` (via `grep`) apenas quando necessário — nunca ler tudo em massa.
-     - Regra de **Effort Padrão**: usar raciocínio **Medium** no dia a dia (**Low** para ajustes simples, **High** só para bugs difíceis/arquitetura).
-     - Regras de Git (apenas se o usuário escolheu usar Git).
-2. **Preencher `docs/IDEIA.md`:**
-   - Registre o objetivo do projeto, o que entra na **Versão 1 (agora)** e o que **Fica para depois** (evitando escopo gigante de uma vez).
-3. **Criar `docs/VISUAL.md` (somente se o projeto tiver telas/interface):**
-   - Se for site, app ou jogo, crie `docs/VISUAL.md` com paleta, estilo e referências iniciais; se for CLI/bot sem tela, pule este arquivo.
-4. **Atualizar `docs/STATUS.md`:**
-   - Registre que o kit foi personalizado e defina o **primeiro passo pequeno** para começar.
-5. **Despedida & Primeiro Passo:**
-   - Mostre um resumo curto do que foi configurado, indique o primeiro passo prático para começar a construir e lembre o usuário das 3 dicas de ouro do `GUIA_RAPIDO.md`:
-     - Use `/btw <dúvida>` (ou um **Chat de Dúvidas separado**) quando não entender uma pergunta técnica.
-     - Use **Undo to this point** se a IA errar o caminho, em vez de discutir no chat.
-     - Fique no mesmo chat enquanto estiver na mesma tarefa para economizar sua cota.
+1. Pergunte **apenas o que a pessoa quer mudar** (ex.: nível técnico, estilo *Piloto Automático / Tutor / Controle Total*, Git/testes).
+2. Pergunte se a mudança vale **para todos os projetos** (`~/.gemini/GEMINI.md`, quando usar Modo Híbrido) ou **só para este projeto** (`GEMINI.md` local — no Antigravity, a regra local da pasta vence a global).
+3. Atualize apenas o arquivo escolhido mantendo-o curto e estático, e avise a pessoa para **abrir um chat novo** na próxima tarefa para aproveitar o KV Cache limpo.
+
+---
+
+## Modo 3 — Iniciar Novo Projeto (Quando o Perfil Global Já Existe)
+
+1. Não repita perguntas pessoais já salvas em `~/.gemini/GEMINI.md`.
+2. Pergunte apenas: **(a)** tipo de projeto, **(b)** ideia em 2–3 frases (o que entra na v1 vs. depois) e **(c)** se terá telas/interface.
+3. Crie na pasta atual: `GEMINI.md` local enxuto (~15–20 linhas), `docs/IDEIA.md`, `docs/STATUS.md`, `docs/ERROS.md` (e `docs/VISUAL.md` se tiver tela).
