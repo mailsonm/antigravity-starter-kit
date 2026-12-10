@@ -37,28 +37,21 @@ Evite pedir *"crie um sistema completo de vendas com login, pagamento e relatór
 
 ---
 
-## 3. Como Pedir Alterações & Voltar Atrás (Rollback)
+## 3. Como Pedir Alterações, Corrigir Erros e Voltar Atrás (Rollback)
 
 Quando algo já funciona e você quer mudar um detalhe, use este molde simples:
 > *"Hoje [X] já está funcionando. Quero alterar apenas [Y] para fazer [Z]. Não mexa em [W]."*
 
-**Se algo quebrar:**
-- No chat: clique em **Undo to this point** na mensagem anterior.
-- Nos arquivos (se usar Git): peça à IA *"Volte os arquivos para o último commit que estava funcionando"* (ou `git checkout`).
+### Como pedir correção de um erro (sem deixar a IA bagunçar o resto)
+- ❌ **Evite:** *"Deu erro. Corrija tudo."* (a IA pode sair reescrevendo coisas que estavam funcionando).
+- ✅ **Prefira:** *"Eu estava fazendo [X], apareceu [mensagem exata ou @arquivo_de_log], e eu esperava [Y]. Investigue a causa e corrija apenas o necessário, sem mexer no que já funciona."*
+
+### Se algo quebrar (Rollback)
+- **No chat:** passe o mouse na mensagem anterior ao problema e clique em **Undo to this point**.
+- **Nos arquivos (código vs. banco de dados):** voltar código via Git (`commit` anterior) é seguro e rápido; já voltar **banco de dados** exige cuidado e backup quando já existem dados reais salvos pelos usuários.
 
 ---
 
-## 4. Mini-Glossário em Português Claro
+## 4. Dicionário de Bolso (Jargões Traduzidos)
 
-| Termo | O que significa na prática |
-| :--- | :--- |
-| **`.env`** | Arquivo secreto (que nunca vai para o GitHub) onde ficam senhas e chaves de API. |
-| **Git / Commit** | Um "save game" do seu código. Cada `commit` salva um ponto seguro para você poder voltar se algo quebrar. |
-| **JSON** | Formato simples de texto para guardar dados ou configurações (parece uma lista com chave e valor). |
-| **SQLite vs PostgreSQL** | Bancos de dados. **SQLite** é um arquivo único no seu computador (ótimo para começar); **PostgreSQL** é um servidor robusto para muitos usuários ao mesmo tempo. |
-| **Frontend vs Backend** | **Frontend** é a tela que a pessoa vê e clica; **Backend** é o motor invisível que guarda dados e faz contas no servidor. |
-| **API** | A "ponte" por onde o Frontend conversa com o Backend ou com serviços externos (como WhatsApp, pagamentos, IA). |
-| **Build** | O processo de empacotar e preparar o código para rodar em produção. |
-| **Deploy** | Colocar o seu site ou sistema no ar na internet (hospedagem/servidor). |
-| **Rollback** | Voltar o projeto para a última versão que estava funcionando quando uma novidade dá erro. |
-| **KV Cache** | Memória de curto prazo da IA que dá ~95% de desconto quando o começo do seu chat não muda. |
+Não se assuste quando a IA falar em *Sidebar*, *Modal*, *CRUD*, *Soft Delete*, *RBAC*, *API*, *Build* ou *Deploy*. Reunimos todos os termos mais comuns em português claro no arquivo [`docs/GLOSSARIO.md`](docs/GLOSSARIO.md) — e você sempre pode perguntar `/btw o que significa <termo>?` no chat.
